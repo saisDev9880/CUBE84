@@ -1,57 +1,170 @@
-<header class="hero">
-  <div class="overlay">
-    <h1>Your Certified Salesforce Consulting Partner</h1>
-    <p>Driving Smart Growth with Tailored CRM Solutions</p>
-    <button class="primary-btn">Book a Free Consultation</button>
-  </div>
-</header>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Salesforce Chat - Iframes POC</title>
+  <style>
+    html {
+      background-image: url('coffee-salesforce.jpeg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
 
-<section class="stats-row">
-  <div><h2>450+</h2><p>Successful Engagements</p></div>
-  <div><h2>400+</h2><p>Global Clients</p></div>
-  <div><h2>10+</h2><p>Years of Experience</p></div>
-</section>
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
 
-<section class="services-grid">
-  <!-- Repeat card -->
-  <div class="service-card">
-    <img src="icon-sales-cloud.png" alt="Sales Cloud">
-    <h3>Sales Cloud Implementation</h3>
-    <p>Streamline your sales cycle with Salesforce Sales Cloud implementation.</p>
-  </div>
-  <!-- ... -->
-</section>
+    /* Basic styling for the sections */
+    header.hero {
+      text-align: center;
+      color: white;
+      padding: 80px 20px;
+      background: rgba(0, 0, 0, 0.5);
+    }
 
-<section class="about">
-  <div class="text">
-    <h2>Who We Are</h2>
-    <p>We combine technical expertise with empathy to deliver Salesforce solutions that users love.</p>
-  </div>
-  <ul>
-    <li>Certified Salesforce Partner</li>
-    <li>International (US, India, Italy)</li>
-    <li>Expertise across Sales, Service & Marketing Clouds</li>
-    <li>Custom Development & Integration</li>
-  </ul>
-</section>
+    header.hero h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
 
-<section class="case-studies">
-  <h2>Case Studies</h2>
-  <div class="carousel">
-    <div class="case-card">
-      <h3>Increased Sales Productivity by 2×</h3>
-      <p>How we transformed pipelines and workflows for a nonprofit.</p>
-      <button class="secondary-btn">Learn More</button>
+    .primary-btn, .secondary-btn {
+      background: #005290;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      padding: 40px 20px;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    .services-grid {
+      display: flex;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 20px;
+      flex: 1;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .about, .case-studies, .cta {
+      padding: 40px 20px;
+      background: white;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Floating chat frame */
+    .chat-container {
+      bottom: 0;
+      right: 0;
+      position: fixed;
+      width: auto;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="overlay">
+      <h1>Your Certified Salesforce Consulting Partner</h1>
+      <p>Driving Smart Growth with Tailored CRM Solutions</p>
+      <button class="primary-btn">Book a Free Consultation</button>
     </div>
-    <!-- ... -->
+  </header>
+
+  <!-- STATS -->
+  <section class="stats-row">
+    <div><h2>450+</h2><p>Successful Engagements</p></div>
+    <div><h2>400+</h2><p>Global Clients</p></div>
+    <div><h2>10+</h2><p>Years of Experience</p></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-grid">
+    <div class="service-card">
+      <img src="icon-sales-cloud.png" alt="Sales Cloud" width="50">
+      <h3>Sales Cloud Implementation</h3>
+      <p>Streamline your sales cycle with Salesforce Sales Cloud implementation.</p>
+    </div>
+    <!-- Repeat other cards -->
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="text">
+      <h2>Who We Are</h2>
+      <p>We combine technical expertise with empathy to deliver Salesforce solutions that users love.</p>
+    </div>
+    <ul>
+      <li>Certified Salesforce Partner</li>
+      <li>International (US, India, Italy)</li>
+      <li>Expertise across Sales, Service & Marketing Clouds</li>
+      <li>Custom Development & Integration</li>
+    </ul>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="case-studies">
+    <h2>Case Studies</h2>
+    <div class="carousel">
+      <div class="case-card">
+        <h3>Increased Sales Productivity by 2×</h3>
+        <p>How we transformed pipelines and workflows for a nonprofit.</p>
+        <button class="secondary-btn">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Transform Your Salesforce Experience?</h2>
+    <button class="primary-btn">Schedule Now</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Your Company. All Rights Reserved.</p>
+  </footer>
+
+  <!-- FLOATING CHAT FRAME -->
+  <div class="chat-container">
+    <iframe id="chatFrame" src="<yourcoreurl>/to/ChatEmbedded.html"></iframe>
   </div>
-</section>
 
-<section class="cta">
-  <h2>Ready to Transform Your Salesforce Experience?</h2>
-  <button class="primary-btn">Schedule Now</button>
-</section>
+  <!-- JS to handle chat iframe resizing -->
+  <script type="application/javascript">
+    window.onmessage = function(e) {
+      if (e.data.hasOwnProperty("frameHeight")) {
+        var chatFrame = document.getElementById("chatFrame");
+        chatFrame.style.height = e.data.frameHeight + 20 + "px";
+        chatFrame.style.width = e.data.frameWidth + 20 + "px";
+      }
+    };
+  </script>
 
-<footer>
-  <!-- links and contact info -->
-</footer>
+</body>
+</html>
